@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 14% 10%;
+    --foreground: 210 20% 95%;
+
+    --card: 220 13% 14%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 220 13% 14%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 220 14% 10%;
+
+    --secondary: 220 13% 20%;
+    --secondary-foreground: 210 20% 85%;
+
+    --muted: 220 13% 18%;
+    --muted-foreground: 215 14% 55%;
+
+    --accent: 220 13% 22%;
+    --accent-foreground: 210 20% 95%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 13% 22%;
+    --input: 220 13% 22%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.375rem;
+
+    /* Status colors */
+    --status-passed: 142 71% 45%;
+    --status-failed: 0 72% 51%;
+    --status-running: 38 92% 50%;
+    --status-queued: 220 9% 46%;
+
+    /* Investigation marker */
+    --investigation: 217 91% 60%;
+
+    /* Connection status */
+    --connection-connected: 142 71% 45%;
+    --connection-connecting: 38 92% 50%;
+    --connection-error: 0 72% 51%;
+    --connection-disconnected: 220 9% 46%;
+
+    --sidebar-background: 220 13% 12%;
+    --sidebar-foreground: 210 20% 95%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 220 14% 10%;
+    --sidebar-accent: 220 13% 18%;
+    --sidebar-accent-foreground: 210 20% 95%;
+    --sidebar-border: 220 13% 22%;
+    --sidebar-ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  code, .mono {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+}
+
+@layer components {
+  .status-badge {
+    @apply inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-medium;
+  }
+
+  .status-passed {
+    @apply bg-status-passed/20 text-status-passed;
+  }
+
+  .status-failed {
+    @apply bg-status-failed/20 text-status-failed;
+  }
+
+  .status-running {
+    @apply bg-status-running/20 text-status-running;
+  }
+
+  .status-queued {
+    @apply bg-status-queued/20 text-status-queued;
+  }
+
+  .investigation-marker {
+    @apply bg-investigation/20 border border-investigation/50 text-investigation;
+  }
+
+  .tree-row {
+    @apply flex items-center gap-2 px-3 py-2 hover:bg-accent/50 transition-colors cursor-pointer;
+  }
+
+  .tree-row-active {
+    @apply bg-accent;
+  }
+
+  .expand-icon {
+    @apply w-4 h-4 text-muted-foreground transition-transform duration-200;
+  }
+
+  .expand-icon-open {
+    @apply rotate-90;
+  }
+}
