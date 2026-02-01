@@ -21,8 +21,6 @@ export function generateMockExecutionData(runId: string): ExecutionData {
   const stepsPerTest = 3;
   const assertionsPerStep = 2;
 
-  const statuses: Status[] = ["queued", "running", "passed", "failed"];
-
   for (let s = 0; s < suiteCount; s++) {
     const suiteId = `${runId}-suite-${s}`;
     const testIds: string[] = [];
@@ -40,7 +38,7 @@ export function generateMockExecutionData(runId: string): ExecutionData {
           assertions[assertionId] = {
             id: assertionId,
             name: `Assertion ${a + 1}: Verify condition ${a}`,
-            status: statuses[Math.floor(Math.random() * statuses.length)],
+            status: "queued",
           };
           assertionIds.push(assertionId);
         }
