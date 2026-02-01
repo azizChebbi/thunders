@@ -24,9 +24,9 @@ export default function FilteredSuites({ name, status }: Props) {
         import { List, useDynamicRowHeight } from "react-window";
         virtualized list
       */}
-      {/* <List rowComponent={SuiteRow} rowCount={suites.length} rowHeight={rowHeight} rowProps={{ suites }} /> */}
+      <List rowComponent={SuiteRow} rowCount={suites.length} rowHeight={rowHeight} rowProps={{ suites }} />
 
-      {suites.map((suite, i) => (
+      {/* {suites.map((suite, i) => (
         <SuiteRow
           key={suite.id}
           suites={suites}
@@ -34,7 +34,7 @@ export default function FilteredSuites({ name, status }: Props) {
           style={{}}
           ariaAttributes={{ "aria-posinset": 5, "aria-setsize": 6, role: "listitem" }}
         />
-      ))}
+      ))} */}
     </div>
   );
 }
